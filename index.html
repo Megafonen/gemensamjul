@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="sv" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>En Gemensam Jul – Linköping | Ingen ska fira jul ensam</title>
+    
+    <!-- Google Fonts: Playfair Display för eleganta rubriker & Plus Jakarta Sans för läsbar brödtext -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Konfiguration med anpassade färger och typsnitt -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        spruce: {
+                            DEFAULT: '#143628',
+                            light: '#1E4D3A',
+                            dark: '#0D241B'
+                        },
+                        burgundy: {
+                            DEFAULT: '#7A1C24',
+                            light: '#96242E',
+                            dark: '#5C141A'
+                        },
+                        cream: {
+                            DEFAULT: '#FAF7F2',
+                            dark: '#F0EAE0',
+                            card: '#FFFFFF'
+                        },
+                        gold: {
+                            DEFAULT: '#C89B3C',
+                            light: '#DFB65D',
+                            dark: '#A67E28'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Anpassad styling för snöfallseffekt och mjuka övergångar */
+        body {
+            background-color: #FAF7F2;
+            color: #143628;
+            overflow-x: hidden;
+        }
+
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        .hero-pattern {
+            background-color: #143628;
+            background-image: radial-gradient(circle at 20% 20%, rgba(200, 155, 60, 0.14) 0%, transparent 45%),
+                              radial-gradient(circle at 80% 80%, rgba(122, 28, 36, 0.25) 0%, transparent 50%);
+        }
+
+        .gold-divider {
+            height: 2px;
+            width: 64px;
+            background: linear-gradient(90deg, transparent, #C89B3C, transparent);
+        }
+
+        /* Mjuk skugga för kort */
+        .warm-shadow {
+            box-shadow: 0 12px 32px -8px rgba(20, 54, 40, 0.08), 0 4px 12px -2px rgba(200, 155, 60, 0.06);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold selection:text-spruce">
+
+    <!-- Subtil snöfallseffekt över hela sidan -->
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+    <!-- Navigationsfält -->
+    <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-spruce/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logotyp / Varumärke -->
+                <a href="#" class="flex items-center gap-3.5 group">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-gold shadow-sm bg-white shrink-0 group-hover:scale-105 transition-transform duration-300">
+                        <img 
+                            src="Gemini_Generated_Image.jpeg" 
+                            alt="En Gemensam Jul – Linköping logotyp" 
+                            class="w-full h-full object-cover scale-[1.82]"
+                            onerror="this.onerror=null; this.src='https://placehold.co/120x120/143628/C89B3C?text=EGJ';"
+                        >
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-lg sm:text-xl text-spruce block leading-tight">En Gemensam Jul</span>
+                        <span class="text-xs font-semibold tracking-widest uppercase text-burgundy block">Linköping</span>
+                    </div>
+                </a>
+
+                <!-- Desktop-meny -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#om-initiativet" class="text-sm font-medium text-spruce/80 hover:text-burgundy transition-colors">Om initiativet</a>
+                    <a href="#bidra" class="text-sm font-medium text-spruce/80 hover:text-burgundy transition-colors">Så kan du bidra</a>
+                    <a href="#program" class="text-sm font-medium text-spruce/80 hover:text-burgundy transition-colors">Program & Plats</a>
+                    <a href="#partners" class="text-sm font-medium text-spruce/80 hover:text-burgundy transition-colors">Partners</a>
+                    <a href="#anmalan" class="px-5 py-2.5 rounded-full bg-burgundy text-cream text-sm font-semibold hover:bg-burgundy-light transition-all shadow-sm hover:shadow">
+                        Engagera dig
+                    </a>
+                </nav>
+
+                <!-- Mobilmeny-knapp -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="p-2.5 rounded-xl text-spruce hover:bg-spruce/5 focus:outline-none" aria-label="Öppna meny">
+                        <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobilmeny-dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-spruce/10 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#om-initiativet" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-spruce hover:bg-spruce/5">Om initiativet</a>
+            <a href="#bidra" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-spruce hover:bg-spruce/5">Så kan du bidra</a>
+            <a href="#program" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-spruce hover:bg-spruce/5">Program & Praktisk info</a>
+            <a href="#partners" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-spruce hover:bg-spruce/5">Samarbetspartners</a>
+            <div class="pt-2">
+                <a href="#anmalan" class="mobile-link block w-full text-center px-5 py-3.5 rounded-full bg-burgundy text-cream font-semibold shadow-sm">
+                    Bli volontär eller sponsor
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO-SEKTION -->
+    <section class="relative hero-pattern text-cream py-20 sm:py-28 lg:py-36 overflow-hidden">
+        <!-- Dekorativa ljuscirklar -->
+        <div class="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 rounded-full bg-burgundy/30 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Datum-bricka -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-gold/40 text-gold-light text-xs sm:text-sm font-medium mb-8 backdrop-blur-sm">
+                <i data-lucide="calendar-heart" class="w-4 h-4 text-gold"></i>
+                <span>Julafton • 24 december 2026 • Linköping</span>
+            </div>
+
+            <!-- Huvudrubrik -->
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-cream mb-6 leading-tight">
+                En Gemensam Jul – <span class="text-gold italic">Linköping</span>
+            </h1>
+
+            <!-- Undertitel -->
+            <p class="max-w-2xl mx-auto text-lg sm:text-xl text-cream/90 leading-relaxed mb-10 font-normal">
+                Ingen i vår stad ska behöva fira jul i ensamhet eller sakna julmat och värme. Tillsammans skapar vi en öppen, kärleksfull och minnesvärd julafton för alla i Linköping.
+            </p>
+
+            <!-- Call-to-Action-knappar -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
+                <a href="#anmalan" onclick="selectTab('volontar')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gold text-spruce font-bold text-base hover:bg-gold-light transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2.5">
+                    <i data-lucide="hand-heart" class="w-5 h-5"></i>
+                    <span>Bli volontär / Engagera dig</span>
+                </a>
+                <a href="#bidra" class="w-full sm:w-auto px-8 py-4 rounded-full bg-burgundy text-cream border border-gold/30 font-semibold text-base hover:bg-burgundy-light transition-all shadow-lg flex items-center justify-center gap-2.5">
+                    <i data-lucide="gift" class="w-5 h-5 text-gold"></i>
+                    <span>Skänk en gåva / Sponsor</span>
+                </a>
+            </div>
+
+            <!-- Snabbfakta under knapparna -->
+            <div class="mt-16 pt-10 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center max-w-3xl mx-auto">
+                <div>
+                    <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">100 %</p>
+                    <p class="text-sm text-cream/80 mt-1">Ideellt & lokalt engagemang</p>
+                </div>
+                <div>
+                    <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">Kostnadsfritt</p>
+                    <p class="text-sm text-cream/80 mt-1">Julbord, fika & julklappar</p>
+                </div>
+                <div>
+                    <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">Alla välkomna</p>
+                    <p class="text-sm text-cream/80 mt-1">Ensamstående, barnfamiljer & äldre</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SEKTION: OM INITIATIVET -->
+    <section id="om-initiativet" class="py-20 sm:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Vänster kolumn: Stämningsfullt visuellt kort -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden bg-spruce p-8 sm:p-10 text-cream warm-shadow border border-gold/20">
+                        <div class="w-14 h-14 rounded-2xl bg-burgundy flex items-center justify-center text-gold mb-6 border border-gold/30">
+                            <i data-lucide="flame" class="w-7 h-7"></i>
+                        </div>
+                        <blockquote class="font-serif text-2xl sm:text-3xl italic leading-snug text-cream mb-6">
+                            ”Julen handlar om medmänsklighet. När Linköping sluter upp tillsammans blir värmen starkare än vinterkylan.”
+                        </blockquote>
+                        <div class="border-t border-white/15 pt-5 flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-gold shadow-sm bg-spruce-dark shrink-0">
+                                <img 
+                                    src="mickeyAnsikte.jpg" 
+                                    alt="Michael Gharib, Initiativtagare & Entreprenör" 
+                                    class="w-full h-full object-cover scale-[1.18]"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/120x120/143628/C89B3C?text=MG';"
+                                >
+                            </div>
+                            <div>
+                                <p class="font-semibold text-cream text-base">Michael Gharib</p>
+                                <p class="text-xs text-gold-light font-medium">Initiativtagare & Entreprenör</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Höger kolumn: Beskrivning av initiativet -->
+                <div class="lg:col-span-7">
+                    <span class="text-xs font-bold tracking-widest uppercase text-burgundy block mb-3">Vårt syfte & hjärta</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-spruce mb-6 leading-tight">
+                        Tillsammans skapar vi en varm julgemenskap i Linköping
+                    </h2>
+                    <div class="gold-divider mb-6"></div>
+                    
+                    <div class="space-y-4 text-spruce/85 text-base sm:text-lg leading-relaxed">
+                        <p>
+                            <strong>En Gemensam Jul – Linköping</strong> är ett lokalt välgörenhetsinitiativ med ett tydligt mål: att ingen invånare i vår stad ska behöva sitta ensam på julafton eller gå miste om julens gemenskap.
+                        </p>
+                        <p>
+                            Genom att samla engagerade Linköpingsbor, lokala företag, krögare och föreningar dukar vi upp till ett klassiskt och generöst julfirande med julbord, nykokt risgrynsgröt, hembakat fika, levande julmusik och julklappar till barnen.
+                        </p>
+                        <p>
+                            Initiativet drivs av den lokala eldsjälen <strong>Michael Gharib</strong> tillsammans med engagerade volontärer och lokala samarbetspartners – som alla brinner för att sprida omtanke och framtidstro i vår kommun.
+                        </p>
+                    </div>
+
+                    <!-- Tre värdeord -->
+                    <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-2xl bg-cream-dark/70 border border-spruce/10 flex items-center gap-3">
+                            <i data-lucide="heart-handshake" class="w-6 h-6 text-burgundy shrink-0"></i>
+                            <span class="font-semibold text-sm text-spruce">Gemenskap & Värme</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-cream-dark/70 border border-spruce/10 flex items-center gap-3">
+                            <i data-lucide="utensils" class="w-6 h-6 text-burgundy shrink-0"></i>
+                            <span class="font-semibold text-sm text-spruce">Generöst Julbord</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-cream-dark/70 border border-spruce/10 flex items-center gap-3">
+                            <i data-lucide="users" class="w-6 h-6 text-burgundy shrink-0"></i>
+                            <span class="font-semibold text-sm text-spruce">Lokalt Engagemang</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SEKTION: SÅ KAN DU BIDRA -->
+    <section id="bidra" class="py-20 sm:py-28 bg-cream-dark/60 border-y border-spruce/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-widest uppercase text-burgundy block mb-3">Var med och gör skillnad</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-spruce mb-4">Så kan du bidra</h2>
+                <div class="gold-divider mx-auto mb-5"></div>
+                <p class="text-spruce/80 text-base sm:text-lg">
+                    Varje insats, stor som liten, gör det möjligt att välkomna fler gäster och skapa en oförglömlig julafton i Linköping.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Kort 1: Skänk en gåva -->
+                <div class="bg-white rounded-3xl p-8 warm-shadow border border-spruce/10 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-burgundy/10 text-burgundy flex items-center justify-center mb-6">
+                            <i data-lucide="gift" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-spruce mb-3">Skänk en gåva</h3>
+                        <p class="text-spruce/80 text-sm sm:text-base leading-relaxed mb-6">
+                            Ditt ekonomiska bidrag går oavkortat till råvaror för julbordet, julmust, fika samt inslagna julklappar till deltagande barn.
+                        </p>
+
+                        <!-- Gåvoalternativ -->
+                        <div class="space-y-2.5 mb-6">
+                            <div class="p-3 rounded-xl bg-cream border border-gold/30 flex justify-between items-center text-sm">
+                                <span class="font-medium text-spruce">"Beställ" faktura på valfritt belopp</span>
+                                <span class="font-bold text-burgundy">–</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-cream border border-gold/30 flex justify-between items-center text-sm">
+                                <span class="font-medium text-spruce">Donera överblivna produkter från ditt företag</span>
+                                <span class="font-bold text-burgundy">–</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-cream border border-gold/30 flex justify-between items-center text-sm">
+                                <span class="font-medium text-spruce">Som privatperson kan du donera en eller flera julklappar</span>
+                                <span class="font-bold text-burgundy">–</span>
+                            </div>
+                        </div>
+
+                        <!-- Swish-box -->
+                        <div class="p-4 rounded-2xl bg-spruce text-cream text-center mb-6">
+                            <p class="text-xs uppercase tracking-wider text-gold font-semibold mb-1">Swisha din gåva</p>
+                            <div class="flex items-center justify-center gap-2">
+                                <span id="swish-number" class="font-mono text-xl font-bold tracking-wide">070-592 59 57</span>
+                                <button onclick="copySwish()" type="button" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-gold transition-colors" title="Kopiera Swish-nummer" aria-label="Kopiera Swish-nummer">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <p id="copy-feedback" class="text-xs text-gold-light mt-1 h-4">Märk betalningen med ”Gemensam Jul”</p>
+                        </div>
+                    </div>
+
+                    <a href="#anmalan" onclick="selectTab('gavor', 'Gåvor / Julklappar')" class="w-full py-3.5 px-5 rounded-full border-2 border-burgundy text-burgundy font-semibold text-sm text-center hover:bg-burgundy hover:text-cream transition-colors">
+                        Skänk julklappar / Frågor om gåvor
+                    </a>
+                </div>
+
+                <!-- Kort 2: Bli volontär -->
+                <div class="bg-white rounded-3xl p-8 warm-shadow border-2 border-gold relative flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+                    <div class="absolute -top-3.5 right-6 bg-gold text-spruce text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm">
+                        Varmt välkommen
+                    </div>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-spruce/10 text-spruce flex items-center justify-center mb-6">
+                            <i data-lucide="hand-heart" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-spruce mb-3">Bli volontär</h3>
+                        <p class="text-spruce/80 text-sm sm:text-base leading-relaxed mb-6">
+                            Ge av din tid och ditt leende! Vi söker engagerade volontärer som vill hjälpa till före, under eller efter julafton.
+                        </p>
+
+                        <ul class="space-y-3 text-sm text-spruce/85 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-gold shrink-0 mt-0.5"></i>
+                                <span><strong>Förberedelser (23 dec):</strong> Dukning, julpyntning och paketinslagning.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-gold shrink-0 mt-0.5"></i>
+                                <span><strong>Värdskap & Servering (24 dec):</strong> Välkomna gäster, servera julmat och sprida julstämning.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-gold shrink-0 mt-0.5"></i>
+                                <span><strong>Kök & Avslutning:</strong> Hjälpa till i köket samt iordningställande efteråt.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="#anmalan" onclick="selectTab('volontar')" class="w-full py-3.5 px-5 rounded-full bg-spruce text-cream font-semibold text-sm text-center hover:bg-spruce-light transition-colors shadow-sm">
+                        Anmäl dig som volontär
+                    </a>
+                </div>
+
+                <!-- Kort 3: Företag & Sponsorer -->
+                <div class="bg-white rounded-3xl p-8 warm-shadow border border-spruce/10 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gold/20 text-gold-dark flex items-center justify-center mb-6">
+                            <i data-lucide="building-2" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-spruce mb-3">Företag & Sponsorer</h3>
+                        <p class="text-spruce/80 text-sm sm:text-base leading-relaxed mb-6">
+                            Visa ert lokala samhällsengagemang i Linköping. Tillsammans skräddarsyr vi ett samarbete som gör verklig skillnad.
+                        </p>
+
+                        <ul class="space-y-3 text-sm text-spruce/85 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-burgundy shrink-0 mt-0.5"></i>
+                                <span><strong>Råvaror & Catering:</strong> Skänk julmat, dryck, kaffe, frukt eller bakverk.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-burgundy shrink-0 mt-0.5"></i>
+                                <span><strong>Julklappar & Produkter:</strong> Bidra med klappar till barn och vuxna.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-burgundy shrink-0 mt-0.5"></i>
+                                <span><strong>Ekonomiskt stöd & Logistik:</strong> Sponsra lokal, transporter eller trycksaker.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="#anmalan" onclick="selectTab('sponsor')" class="w-full py-3.5 px-5 rounded-full bg-burgundy text-cream font-semibold text-sm text-center hover:bg-burgundy-light transition-colors shadow-sm">
+                        Bli företagspartner
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SEKTION: PROGRAM & PRAKTISK INFORMATION -->
+    <section id="program" class="py-20 sm:py-28 bg-spruce text-cream relative overflow-hidden">
+        <!-- Subtil dekoration -->
+        <div class="absolute top-10 left-10 w-64 h-64 rounded-full bg-gold/5 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-widest uppercase text-gold block mb-3">Välkommen att fira med oss</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cream mb-4">Program & Praktisk information</h2>
+                <div class="gold-divider mx-auto mb-5"></div>
+                <p class="text-cream/80 text-base sm:text-lg">
+                    Allt är kostnadsfritt och öppet för dig som vill fira julafton i varm gemenskap. Nedan hittar du hålltider och vad som bjuds under dagen.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Vänster: Praktisk information (Datum, Tid, Plats) -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="p-6 rounded-3xl bg-white/5 border border-gold/25 backdrop-blur-sm">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gold/20 text-gold flex items-center justify-center shrink-0">
+                                <i data-lucide="calendar" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-cream">Datum & Öppettider</h3>
+                                <p class="text-gold font-semibold mt-1">Torsdag 24 december 2026 (Julafton)</p>
+                                <p class="text-cream/80 text-sm mt-1">Kl. 11:00 – 16:00 (Drop-in eller föranmälan)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-3xl bg-white/5 border border-gold/25 backdrop-blur-sm">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-burgundy text-gold flex items-center justify-center shrink-0 border border-gold/30">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-cream">Plats i Linköping</h3>
+                                <p class="text-gold font-semibold mt-1">Munkkällaren, Läroverksgatan 7, 582 27 Linköping</p>
+                                <p class="text-cream/80 text-sm mt-1">
+                                    Lättillgänglig lokal i centrala Linköping med goda bussförbindelser.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-3xl bg-burgundy/40 border border-gold/30">
+                        <h4 class="font-serif text-lg font-bold text-gold mb-2 flex items-center gap-2">
+                            <i data-lucide="info" class="w-5 h-5"></i>
+                            <span>Bra att veta för besökare</span>
+                        </h4>
+                        <p class="text-sm text-cream/90 leading-relaxed">
+                            Hela arrangemanget är helt alkohol- och drogfritt för att skapa en trygg miljö för både barn och vuxna. Föranmälan via formuläret nedan hjälper oss att beräkna maten, men du är alltid välkommen även spontant!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Höger: Dagens program & Vad som bjuds -->
+                <div class="lg:col-span-7 bg-cream text-spruce rounded-3xl p-8 sm:p-10 warm-shadow">
+                    <h3 class="font-serif text-2xl font-bold text-spruce mb-6 flex items-center gap-3">
+                        <i data-lucide="sparkles" class="w-6 h-6 text-burgundy"></i>
+                        <span>Detta bjuder vi på under julafton</span>
+                    </h3>
+
+                    <!-- Tidslinje / Programpunkter -->
+                    <div class="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-gold before:via-spruce/20 before:to-transparent">
+                        
+                        <div class="relative flex items-start gap-5">
+                            <div class="w-10 h-10 rounded-full bg-spruce text-gold font-bold text-xs flex items-center justify-center shrink-0 z-10 border-2 border-gold">
+                                11:00
+                            </div>
+                            <div class="bg-cream-dark/70 rounded-2xl p-4 flex-1 border border-spruce/10">
+                                <h4 class="font-bold text-spruce text-base">Dörrarna öppnas & Varm glögg</h4>
+                                <p class="text-sm text-spruce/80 mt-1">Välkommen in i värmen! Vi bjuder på alkoholfri julglögg, pepparkakor och stämningsfull julmusik.</p>
+                            </div>
+                        </div>
+
+                        <div class="relative flex items-start gap-5">
+                            <div class="w-10 h-10 rounded-full bg-burgundy text-cream font-bold text-xs flex items-center justify-center shrink-0 z-10 border-2 border-gold">
+                                12:30
+                            </div>
+                            <div class="bg-cream-dark/70 rounded-2xl p-4 flex-1 border border-spruce/10">
+                                <h4 class="font-bold text-spruce text-base">Klassiskt Julbord & Risgrynsgröt</h4>
+                                <p class="text-sm text-spruce/80 mt-1">Vi dukar upp ett generöst julbord med klassiska rätter, vegetariska alternativ och nykokt risgrynsgröt med kanel.</p>
+                            </div>
+                        </div>
+
+                        <div class="relative flex items-start gap-5">
+                            <div class="w-10 h-10 rounded-full bg-spruce text-gold font-bold text-xs flex items-center justify-center shrink-0 z-10 border-2 border-gold">
+                                14:00
+                            </div>
+                            <div class="bg-cream-dark/70 rounded-2xl p-4 flex-1 border border-spruce/10">
+                                <h4 class="font-bold text-spruce text-base">Julfika, Sång & Gemenskap</h4>
+                                <p class="text-sm text-spruce/80 mt-1">Kaffe, saft, lussekatter och julgodis. Julmusik och samtal runt borden.</p>
+                            </div>
+                        </div>
+
+                        <div class="relative flex items-start gap-5">
+                            <div class="w-10 h-10 rounded-full bg-gold text-spruce font-bold text-xs flex items-center justify-center shrink-0 z-10 border-2 border-spruce">
+                                15:00
+                            </div>
+                            <div class="bg-cream-dark/70 rounded-2xl p-4 flex-1 border border-spruce/10">
+                                <h4 class="font-bold text-spruce text-base">Under granen har Tomten lämnat julklappar till barnen</h4>
+                                <p class="text-sm text-spruce/80 mt-1">Både inslagna klappar och diverse donerade leksaker.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SEKTION: INTERAKTIV INTRESSEANMÄLAN / KONTAKTFORMULÄR -->
+    <section id="anmalan" class="py-20 sm:py-28 bg-cream">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold tracking-widest uppercase text-burgundy block mb-3">
+                    Hör av dig till oss
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-spruce mb-4">
+                    Intresseanmälan & Kontakt
+                </h2>
+                <div class="gold-divider mx-auto mb-5"></div>
+                <p class="text-spruce/80 text-base sm:text-lg max-w-2xl mx-auto">
+                    Välj hur du vill delta eller bidra nedan. Vi återkommer till dig med mer information inför julafton.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-10 warm-shadow border border-spruce/10">
+                <!-- Flikar -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 p-1.5 bg-cream-dark rounded-2xl mb-8"
+                     role="tablist">
+                    <button type="button" id="tab-volontar" role="tab" aria-selected="true"
+                            onclick="selectTab('volontar')"
+                            class="tab-btn py-3 px-3 rounded-xl text-sm font-bold transition-all bg-spruce text-cream shadow-sm">
+                        Volontär
+                    </button>
+                    <button type="button" id="tab-sponsor" role="tab" aria-selected="false"
+                            onclick="selectTab('sponsor')"
+                            class="tab-btn py-3 px-3 rounded-xl text-sm font-bold transition-all text-spruce/75 hover:text-spruce">
+                        Företag / Sponsor
+                    </button>
+                    <button type="button" id="tab-gavor" role="tab" aria-selected="false"
+                            onclick="selectTab('gavor')"
+                            class="tab-btn py-3 px-3 rounded-xl text-sm font-bold transition-all text-spruce/75 hover:text-spruce">
+                        Gåvor / Julklappar
+                    </button>
+                    <button type="button" id="tab-besokare" role="tab" aria-selected="false"
+                            onclick="selectTab('besokare')"
+                            class="tab-btn py-3 px-3 rounded-xl text-sm font-bold transition-all text-spruce/75 hover:text-spruce">
+                        Besökare / Anmälan
+                    </button>
+                </div>
+
+                <form id="interest-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    <input type="hidden" id="selected-role" name="role" value="Volontär">
+
+                    <!-- Honeypot mot automatiserad spam (Web3Forms botcheck) -->
+                    <input type="checkbox" id="botcheck" name="botcheck"
+                           tabindex="-1" class="hidden" aria-hidden="true">
+
+                    <div id="role-banner"
+                         class="p-4 rounded-2xl bg-spruce/5 border border-spruce/10 text-sm text-spruce">
+                        <p id="role-description">
+                            <strong>Anmäl dig som volontär:</strong>
+                            Berätta gärna när du har möjlighet att hjälpa till (23 dec och/eller 24 dec) och om du har
+                            särskild erfarenhet.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="full-name" class="block text-sm font-semibold text-spruce mb-2">
+                                För- och efternamn *
+                            </label>
+                            <input type="text" id="full-name" name="name" required
+                                   placeholder="Anna Andersson"
+                                   class="w-full px-4 py-3 rounded-xl bg-cream border border-spruce/20 text-spruce focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 transition-all">
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-sm font-semibold text-spruce mb-2">
+                                E-postadress *
+                            </label>
+                            <input type="email" id="email" name="email" required
+                                   placeholder="anna@exempel.se"
+                                   class="w-full px-4 py-3 rounded-xl bg-cream border border-spruce/20 text-spruce focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="phone" class="block text-sm font-semibold text-spruce mb-2">
+                                Telefonnummer *
+                            </label>
+                            <input type="tel" id="phone" name="phone" required
+                                   placeholder="070-123 45 67"
+                                   class="w-full px-4 py-3 rounded-xl bg-cream border border-spruce/20 text-spruce focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 transition-all">
+                        </div>
+
+                        <div id="dynamic-field-container">
+                            <label for="dynamic-input" class="block text-sm font-semibold text-spruce mb-2">
+                                Önskat volontärpass
+                            </label>
+                            <select id="dynamic-input" name="detail"
+                                    class="w-full px-4 py-3 rounded-xl bg-cream border border-spruce/20 text-spruce focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 transition-all">
+                                <option value="Förberedelser 23 dec">Förberedelser (23 dec)</option>
+                                <option value="Julafton förmiddag 24 dec">
+                                    Julafton förmiddag (24 dec, 09:30–13:30)
+                                </option>
+                                <option value="Julafton eftermiddag 24 dec">
+                                    Julafton eftermiddag (24 dec, 13:00–17:00)
+                                </option>
+                                <option value="Hela dagen / Flexibel">Hela dagen / Flexibel</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-semibold text-spruce mb-2">
+                            Meddelande / Övrig information
+                        </label>
+                        <textarea id="message" name="message" rows="4"
+                                  placeholder="Skriv gärna om hur du vill bidra, eventuella allergier eller frågor..."
+                                  class="w-full px-4 py-3 rounded-xl bg-cream border border-spruce/20 text-spruce focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 transition-all"></textarea>
+                    </div>
+
+                    <!-- Obligatorisk GDPR-kryssruta -->
+                    <div class="p-4 rounded-2xl bg-cream/80 border border-spruce/15">
+                        <label for="gdpr-consent" class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" id="gdpr-consent" name="gdpr_consent" required
+                                   class="mt-1 h-4 w-4 rounded border-spruce/30 text-burgundy focus:ring-gold shrink-0 accent-[#7A1C24]">
+                            <span class="text-xs sm:text-sm text-spruce/85 leading-relaxed">
+                                Jag godkänner att <strong>En Gemensam Jul – Linköping</strong> lagrar och behandlar mina personuppgifter (namn, e-postadress och telefonnummer) i syfte att administrera min anmälan och kontakta mig inför julafton. Uppgifterna delas aldrig med obehöriga och raderas efter genomfört evenemang. Kontakta <a href="mailto:engemensamjul@gmail.com" class="underline text-burgundy hover:text-spruce">engemensamjul@gmail.com</a> för rättelse eller radering. *
+                            </span>
+                        </label>
+                    </div>
+
+                    <div id="form-error" role="alert"
+                         class="hidden p-4 rounded-2xl bg-burgundy/10 border border-burgundy/30
+                                text-sm text-burgundy font-medium">
+                        <span id="form-error-text">
+                            Något gick fel när anmälan skulle skickas.
+                        </span>
+                    </div>
+
+                    <button id="submit-btn" type="submit"
+                            class="w-full py-4 px-8 rounded-full bg-burgundy text-cream font-bold
+                                   text-base hover:bg-burgundy-light disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-md hover:shadow-lg">
+                        <span id="submit-btn-text">Skicka intresseanmälan</span>
+                    </button>
+                </form>
+
+                <div id="confirmation-box" class="hidden text-center py-8 px-4">
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-spruce mb-3">
+                        Varmt tack för din anmälan!
+                    </h3>
+                    <p id="confirmation-text"
+                       class="text-spruce/85 text-base max-w-lg mx-auto mb-6 leading-relaxed">
+                        Vi har tagit emot dina uppgifter och återkommer till dig inom kort.
+                    </p>
+                    <button type="button" onclick="resetForm()"
+                            class="px-6 py-3 rounded-full border border-spruce text-spruce
+                                   text-sm font-semibold hover:bg-spruce hover:text-cream transition-colors">
+                        Skicka en ny anmälan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SEKTION: LOKALA SAMARBETSPARTNERS & SPONSORER -->
+    <section id="partners" class="py-16 sm:py-24 bg-cream-dark/70 border-t border-spruce/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="text-xs font-bold tracking-widest uppercase text-burgundy block mb-3">Tillsammans för vår stad</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-spruce mb-3">Lokala Samarbetspartners & Sponsorer</h2>
+            <p class="text-spruce/75 text-sm sm:text-base max-w-2xl mx-auto mb-12">
+                Ett stort och varmt tack till de lokala företag, föreningar och eldsjälar i Linköping som gör En Gemensam Jul möjlig.
+            </p>
+
+            <!-- Platshållar-logotyper som enkelt kan bytas ut mot riktiga <img>-taggar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 items-center">
+                
+                <!-- Partner 1 -->
+                <div class="h-28 rounded-2xl bg-white border border-spruce/10 p-6 flex flex-col items-center justify-center gap-2 warm-shadow group hover:border-gold transition-colors">
+                    <i data-lucide="utensils-crossed" class="w-7 h-7 text-spruce/60 group-hover:text-burgundy transition-colors"></i>
+                    <span class="font-serif font-bold text-spruce/80 text-sm sm:text-base">Flamingotrucken&nbsp;</span>
+                    <span class="text-[11px] uppercase tracking-wider text-spruce/45">Gåvor</span>
+                </div>
+
+                <!-- Partner 2 -->
+                <div class="h-28 rounded-2xl bg-white border border-spruce/10 p-6 flex flex-col items-center justify-center gap-2 warm-shadow group hover:border-gold transition-colors">
+                    <i data-lucide="home" class="w-7 h-7 text-spruce/60 group-hover:text-burgundy transition-colors"></i>
+                    <span class="font-serif font-bold text-spruce/80 text-sm sm:text-base">Resturang Husman&nbsp;</span>
+                    <span class="text-[11px] uppercase tracking-wider text-spruce/45">Förbereder mat&nbsp;</span>
+                </div>
+
+                <!-- Partner 3 -->
+                <div class="h-28 rounded-2xl bg-white border border-spruce/10 p-6 flex flex-col items-center justify-center gap-2 warm-shadow group hover:border-gold transition-colors">
+                    <i data-lucide="coffee" class="w-7 h-7 text-spruce/60 group-hover:text-burgundy transition-colors"></i>
+                    <span class="font-serif font-bold text-spruce/80 text-sm sm:text-base">Johannelunds glas</span>
+                    <span class="text-[11px] uppercase tracking-wider text-spruce/45">Donerat</span>
+                </div>
+
+                <!-- Partner 4 -->
+                <div class="h-28 rounded-2xl bg-white border border-spruce/10 p-6 flex flex-col items-center justify-center gap-2 warm-shadow group hover:border-gold transition-colors">
+                    <i data-lucide="heart" class="w-7 h-7 text-spruce/60 group-hover:text-burgundy transition-colors"></i>
+                    <span class="font-serif font-bold text-spruce/80 text-sm sm:text-base">KH Bar &amp; Restaurang</span>
+                    <span class="text-[11px] uppercase tracking-wider text-spruce/45">Donerat</span>
+                </div>
+
+            </div>
+
+            <div class="mt-10">
+                <a href="#anmalan" onclick="selectTab('sponsor')" class="inline-flex items-center gap-2 text-sm font-bold text-burgundy hover:text-spruce transition-colors">
+                    <span>Vill ert företag synas här och bidra? Kontakta oss</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-spruce-dark text-cream/85 pt-16 pb-12 border-t border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Kolumn 1: Om -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-full bg-spruce flex items-center justify-center text-gold border border-gold/40">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-serif font-bold text-xl text-cream">En Gemensam Jul</span>
+                    </div>
+                    <p class="text-sm text-cream/70 leading-relaxed max-w-sm">
+                        Ett ideellt välgörenhetsinitiativ i Linköping som samlar invånare, volontärer och lokala företag för att ge alla en varm och gemensam julafton.
+                    </p>
+                </div>
+
+                <!-- Kolumn 2: Snabblänkar -->
+                <div>
+                    <h4 class="font-serif font-bold text-cream text-lg mb-4">Navigering</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#om-initiativet" class="hover:text-gold transition-colors">Om initiativet</a></li>
+                        <li><a href="#bidra" class="hover:text-gold transition-colors">Så kan du bidra</a></li>
+                        <li><a href="#program" class="hover:text-gold transition-colors">Program & Praktisk information</a></li>
+                        <li><a href="#anmalan" class="hover:text-gold transition-colors">Anmäl dig som volontär eller sponsor</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolumn 3: Kontakt -->
+                <div>
+                    <h4 class="font-serif font-bold text-cream text-lg mb-4">Kontakt & Initiativgrupp</h4>
+                    <ul class="space-y-3 text-sm text-cream/75">
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-gold shrink-0"></i>
+                            <span>Linköping, Östergötland</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-gold shrink-0"></i>
+                            <a href="mailto:engemensamjul@gmail.com" class="hover:text-gold transition-colors">engemensamjul@gmail.com</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="users" class="w-4 h-4 text-gold shrink-0"></i>
+                            <span>Drivs av lokala eldsjälar i Linköping</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-cream/55">
+                <p>© 2026 En Gemensam Jul – Linköping. Alla rättigheter förbehållna.</p>
+                <p class="flex items-center gap-1.5">
+                    <span>Skapat med</span>
+                    <i data-lucide="heart" class="w-3.5 h-3.5 text-burgundy fill-burgundy"></i>
+                    <span>för Linköping</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FÖR INTERAKTIVITET, WEB3FORMS & SNÖFALL -->
+    <script>
+        // Hämta din kostnadsfria access_key för engemensamjul@gmail.com på https://web3forms.com
+        const WEB3FORMS_ACCESS_KEY = 'DIN_WEB3FORMS_ACCESS_KEY';
+        const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+        const CONTACT_EMAIL = 'engemensamjul@gmail.com';
+
+        // 1. Initiera Lucide-ikoner
+        lucide.createIcons();
+
+        // 2. Mobilmeny-hantering med ikonväxling och aria-expanded
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function setMobileMenuState(isOpen) {
+            mobileMenu.classList.toggle('hidden', !isOpen);
+            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+            mobileMenuBtn.setAttribute('aria-label', isOpen ? 'Stäng meny' : 'Öppna meny');
+
+            const iconName = isOpen ? 'x' : 'menu';
+            mobileMenuBtn.innerHTML = `<i data-lucide="${iconName}" id="menu-icon" class="w-6 h-6"></i>`;
+            lucide.createIcons();
+        }
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isCurrentlyOpen = !mobileMenu.classList.contains('hidden');
+            setMobileMenuState(!isCurrentlyOpen);
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                setMobileMenuState(false);
+            });
+        });
+
+        // 3. Kopiera Swish-nummer med modern Clipboard API och execCommand som reserv
+        function fallbackCopyText(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'fixed';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            let copied = false;
+            try {
+                copied = document.execCommand('copy');
+            } catch (err) {
+                copied = false;
+            }
+            document.body.removeChild(tempInput);
+            return copied;
+        }
+
+        function showCopyFeedback(success) {
+            const feedback = document.getElementById('copy-feedback');
+            if (success) {
+                feedback.innerText = '✓ Swish-numret är kopierat!';
+                feedback.classList.add('font-bold', 'text-gold');
+            } else {
+                feedback.innerText = 'Kunde inte kopiera automatiskt – markera numret ovan.';
+                feedback.classList.add('font-bold', 'text-gold');
+            }
+
+            setTimeout(() => {
+                feedback.innerText = 'Märk betalningen med ”Gemensam Jul”';
+                feedback.classList.remove('font-bold', 'text-gold');
+            }, 3000);
+        }
+
+        function copySwish() {
+            const swishText = document.getElementById('swish-number').innerText.trim();
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(swishText)
+                    .then(() => showCopyFeedback(true))
+                    .catch(() => showCopyFeedback(fallbackCopyText(swishText)));
+            } else {
+                showCopyFeedback(fallbackCopyText(swishText));
+            }
+        }
+
+        // 4. Interaktiva flikar i intresseanmälan
+        function selectTab(roleKey, presetMessage) {
+            const tabs = {
+                volontar: {
+                    btnId: 'tab-volontar',
+                    roleName: 'Volontär',
+                    description: '<strong>Anmäl dig som volontär:</strong> Berätta gärna när du har möjlighet att hjälpa till (23 dec och/eller 24 dec) och om du har särskild erfarenhet.',
+                    defaultMessage: '',
+                    fieldHtml: `
+                        <label for="dynamic-input" class="block text-sm font-semibold text-spruce mb-2">Önskat volontärpass</label>
+                        <select id="dynamic-input" name="detail" class="w-full px-4 py-3 rounded-xl bg-cream border border-spruce/20 text-spruce focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 transition-all">
+                            <option value="Förberedelser 23 dec">Förberedelser (23 dec)</option>
+                            <option value="Julafton förmiddag 24 dec">Julafton förmiddag (24 dec, 09:30–13:30)</option>
+                            <option value="Julafton eftermiddag 24 dec">Julafton eftermiddag (24 dec, 13:00–17:00)</option>
+                            <option value="Hela dagen / Flexibel">Hela dagen / Flexibel</option>
+                        </select>
+                    `
+                },
+                sponsor: {
+                    btnId: 'tab-sponsor',
+                    roleName: 'Företag / Sponsor',
+                    description: '<strong>Företag & Sponsorer:</strong> Fantastiskt att ni vill bidra! Ange ert företagsnamn och beskriv hur ni vill stötta (råvaror, julklappar, lokal eller ekonomiskt stöd).',
+                    defaultMessage: '',
+                    fieldHtml: `
+                        <label for="dynamic-input" class="block text-sm font-semibold text-spruce mb-2">Företag / Organisation *</label>
+                        <input type="text" id="dynamic-input" name="detail" required placeholder="Företagsnamn AB" class="w-full px-4 py-3 rounded-xl bg-cream border border-spruce/20 text-spruce focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 transition-all">
+                    `
+                },
+                gavor: {
+                    btnId: 'tab-gavor',
+                    roleName: 'Gåvor / Julklappar',
+                    description: '<strong>Julklappar, faktura eller gåvor:</strong> Vill du skänka en eller flera julklappar, beställa faktura eller ställa en fråga om gåvor? Skriv gärna vad gåvan gäller och ungefärlig åldersgrupp om det är en klapp.',
+                    defaultMessage: 'Fråga / anmälan om gåva eller julklapp: ',
+                    fieldHtml: `
+                        <label for="dynamic-input" class="block text-sm font-semibold text-spruce mb-2">Typ av gåva eller ärende</label>
+                        <select id="dynamic-input" name="detail" class="w-full px-4 py-3 rounded-xl bg-cream border border-spruce/20 text-spruce focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 transition-all">
+                            <option value="Julklapp / leksak (privatperson)">Julklapp / leksak (privatperson)</option>
+                            <option value="Faktura på valfritt belopp">Faktura på valfritt belopp</option>
+                            <option value="Produktdonation / överskott">Produktdonation / överskott</option>
+                            <option value="Fråga om gåvor">Fråga om gåvor</option>
+                        </select>
+                    `
+                },
+                besokare: {
+                    btnId: 'tab-besokare',
+                    roleName: 'Besökare / Anmälan',
+                    description: '<strong>Varmt välkommen att fira julafton med oss:</strong> Föranmälan är frivillig men hjälper oss att planera mat och julklappar till barnen. Uppge gärna hur många ni blir.',
+                    defaultMessage: '',
+                    fieldHtml: `
+                        <label for="dynamic-input" class="block text-sm font-semibold text-spruce mb-2">Antal personer (vuxna & barn)</label>
+                        <input type="text" id="dynamic-input" name="detail" placeholder="T.ex. 1 vuxen, 2 barn" class="w-full px-4 py-3 rounded-xl bg-cream border border-spruce/20 text-spruce focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 transition-all">
+                    `
+                }
+            };
+
+            const selected = tabs[roleKey];
+            if (!selected) return;
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-spruce', 'text-cream', 'shadow-sm');
+                btn.classList.add('text-spruce/75', 'hover:text-spruce');
+                btn.setAttribute('aria-selected', 'false');
+            });
+
+            const activeBtn = document.getElementById(selected.btnId);
+            activeBtn.classList.remove('text-spruce/75', 'hover:text-spruce');
+            activeBtn.classList.add('bg-spruce', 'text-cream', 'shadow-sm');
+            activeBtn.setAttribute('aria-selected', 'true');
+
+            document.getElementById('selected-role').value = selected.roleName;
+            document.getElementById('role-description').innerHTML = selected.description;
+            document.getElementById('dynamic-field-container').innerHTML = selected.fieldHtml;
+
+            const messageField = document.getElementById('message');
+            const messageToApply = presetMessage || selected.defaultMessage;
+            if (messageToApply && !messageField.value.trim()) {
+                messageField.value = messageToApply;
+            }
+
+            document.getElementById('form-error').classList.add('hidden');
+            document.getElementById('interest-form').classList.remove('hidden');
+            document.getElementById('confirmation-box').classList.add('hidden');
+        }
+
+        function setSubmittingState(isSubmitting) {
+            const submitBtn = document.getElementById('submit-btn');
+            const submitBtnText = document.getElementById('submit-btn-text');
+            submitBtn.disabled = isSubmitting;
+            submitBtnText.textContent = isSubmitting ? 'Skickar anmälan...' : 'Skicka intresseanmälan';
+        }
+
+        function showFormError(message) {
+            const errorBox = document.getElementById('form-error');
+            const errorText = document.getElementById('form-error-text');
+            errorText.textContent = message;
+            errorBox.classList.remove('hidden');
+        }
+
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            document.getElementById('form-error').classList.add('hidden');
+
+            const botcheck = document.getElementById('botcheck');
+            if (botcheck && botcheck.checked) {
+                return;
+            }
+
+            const gdprConsent = document.getElementById('gdpr-consent');
+            if (!gdprConsent || !gdprConsent.checked) {
+                showFormError('Du behöver godkänna behandlingen av personuppgifter innan du kan skicka anmälan.');
+                return;
+            }
+
+            if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'DIN_WEB3FORMS_ACCESS_KEY') {
+                showFormError(`Hämta din kostnadsfria access_key för ${CONTACT_EMAIL} på web3forms.com och lägg in den i WEB3FORMS_ACCESS_KEY.`);
+                return;
+            }
+
+            const name = document.getElementById('full-name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const role = document.getElementById('selected-role').value;
+            const dynamicEl = document.getElementById('dynamic-input');
+            const detail = dynamicEl ? dynamicEl.value.trim() : '';
+            const message = document.getElementById('message').value.trim();
+
+            const payload = {
+                access_key: WEB3FORMS_ACCESS_KEY,
+                subject: `En Gemensam Jul – Linköping: ${role} (${name})`,
+                from_name: 'En Gemensam Jul – Linköping',
+                replyto: email,
+                Kategori: role,
+                Namn: name,
+                Epost: email,
+                Telefon: phone,
+                Detaljer: detail || 'Ej angivet',
+                Meddelande: message || 'Inget extra meddelande',
+                Personuppgifter_Godkant: 'Ja'
+            };
+
+            setSubmittingState(true);
+
+            try {
+                const response = await fetch(WEB3FORMS_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json().catch(() => ({}));
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || `HTTP ${response.status}`);
+                }
+
+                const confirmationText = document.getElementById('confirmation-text');
+                confirmationText.innerHTML = `Tack <strong>${name}</strong>! Din anmälan som <strong>${role}</strong> är skickad till oss på ${CONTACT_EMAIL}. Vi återkommer inom kort.`;
+
+                document.getElementById('interest-form').classList.add('hidden');
+                document.getElementById('confirmation-box').classList.remove('hidden');
+            } catch (error) {
+                showFormError(`Kunde inte skicka anmälan just nu. Försök igen eller mejla oss på ${CONTACT_EMAIL}.`);
+            } finally {
+                setSubmittingState(false);
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('interest-form').reset();
+            document.getElementById('form-error').classList.add('hidden');
+            document.getElementById('confirmation-box').classList.add('hidden');
+            document.getElementById('interest-form').classList.remove('hidden');
+        }
+
+        // 6. Subtil och prestandavänlig snöfallseffekt på Canvas
+        window.onload = function() {
+            const canvas = document.getElementById('snow-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            // Skapa diskreta snöflingor
+            const snowflakeCount = Math.min(45, Math.floor(width / 25));
+            const snowflakes = [];
+
+            for (let i = 0; i < snowflakeCount; i++) {
+                snowflakes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 2.5 + 1,
+                    speedY: Math.random() * 0.6 + 0.25,
+                    speedX: (Math.random() - 0.5) * 0.3,
+                    opacity: Math.random() * 0.45 + 0.15
+                });
+            }
+
+            function animateSnow() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < snowflakes.length; i++) {
+                    const flake = snowflakes[i];
+                    flake.y += flake.speedY;
+                    flake.x += flake.speedX;
+
+                    if (flake.y > height) {
+                        flake.y = -5;
+                        flake.x = Math.random() * width;
+                    }
+                    if (flake.x > width) flake.x = 0;
+                    if (flake.x < 0) flake.x = width;
+
+                    ctx.beginPath();
+                    ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                    // Varm guld-vit ton så att flingorna syns subtilt mot både mörk och ljus bakgrund
+                    ctx.fillStyle = `rgba(218, 195, 145, ${flake.opacity})`;
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(animateSnow);
+            }
+
+            animateSnow();
+        };
+    </script>
+</body>
+</html>
